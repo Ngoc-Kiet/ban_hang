@@ -1,0 +1,279 @@
+<% include layout/header.ejs %>
+<style type="text/css">
+  #categorymenu {
+    display: none !important;
+  }
+  .security-banner {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-sm);
+  }
+  .security-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    border-radius: var(--border-radius);
+  }
+  .security-banner-content {
+    position: relative;
+    z-index: 2;
+  }
+  .security-banner h2 {
+    color: #fff !important;
+    font-size: 36px !important;
+    margin: 0 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .security-content {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 40px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4a5568;
+  }
+  .security-content hr {
+    margin: 25px 0;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+  }
+  .security-content p {
+    margin-bottom: 18px;
+  }
+  .security-content strong {
+    color: var(--text-dark);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 15px;
+  }
+</style>
+
+<div class="container" style="padding-top: 20px;">
+    <div id="wrapper" class="clearfix">
+        <div class="home-wrapper">
+            <div class="security-banner" style="background-image: url(/images/banner4.png);"> 
+                <div class="security-banner-content">
+                    <h2>Chính sách bảo mật</h2>
+                </div> 
+            </div>
+            
+            <div class="security-content">
+                <p class="os" style="font-weight: 500; font-size: 16px; color: var(--text-dark); line-height: 1.6;">Oakya cam kết sẽ tuyệt đối giữ kín mọi thông tin của Người dùng Oakya khi sử dụng các phần mềm, ứng dụng của Oakya và sẽ không tiết lộ cho bên thứ ba trừ khi có sự chấp thuận của Người dùng Oakya hoặc yêu cầu từ các cơ quan nhà nước có thẩm quyền hoặc pháp luật cho phép.</p>
+                <hr>
+                <div>
+                    <strong>Chính sách bảo mật</strong>
+                    <p>Không khó để lý giải tại sao dù cửa hàng mới mở chưa lâu nhưng đã thu hút lượng lớn khách hàng ghé qua, không chỉ để mua hàng mà còn được tạo sự gần gũi thân thiết ngay từ lần đầu đến.</p>
+                    <p>Không chỉ thế, cửa hàng còn nổi bật với phong cách phục vụ vô cùng chuyên nghiệp, ứng dụng phần mềm quản lý cửa hàng của Oakya vào khâu order, thanh toán mang tới sự hài lòng cho khách hàng. </p>
+                    <p>Ở khía cạnh quản lý, Oakya cũng giúp chủ cửa hàng giảm bớt gánh nặng khi sẵn sàng cung cấp các báo cáo trực quan về doanh thu, chi phí, lợi nhuận của cửa hàng theo ngày, tuần, tháng... Hỗ trợ kiểm soát hàng tồn kho hiệu quả. </p>
+                </div>
+                <div style="height: 3px; width: 100px; background-color: var(--primary); margin-top: 40px; margin-bottom: 20px;"></div>
+                <p style="font-style: italic; color: var(--text-muted);">Bạn đã đọc....</p>
+            </div>
+        </div> 
+    </div>
+</div>
+
+
+<% include layout/footer.ejs %>
+
+<script type="text/javascript">
+    function openMenu() {
+        $('body').css('overflow', 'hidden');
+        $('.overlay-menu').fadeIn(300);
+        $('.menu-mobile').addClass('show');
+    }
+    function closeMenu() {
+        $('body').css('overflow', '');
+        $('.overlay-menu').fadeOut(300);
+        $('.menu-mobile').removeClass('show');
+    }
+    addLoadEvent(function () {
+    });
+</script>
+<script>
+    addLoadEvent(function () {
+        $.ajax({
+            url: '//www.Oakya.vn/blog/api/get_feed?notIn=31',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+               // console.log(data);
+                var container_article = $(".tab-content-news .row");
+                $(".tab-content-news .row").html('');
+                var dataArticle = data.data;
+               // console.log(dataArticle);
+                var i;
+                for (i = 0; i < dataArticle.length; i++) {
+                    if (i >= 3) break;
+                    var item = "<div class='col-xl-4 col-lg-4 col-md-6 col-12 item'>"
+                        + "<div class='news-item'>"
+                        + "<a aria-label='text' href='" + dataArticle[i].alias + "' target='_blank'><img class='news-blog' src='" + dataArticle[i].imageSrc + "' alt='" + dataArticle[i].title + "' data-src='" + dataArticle[i].imageSrc + "'/></a>"
+                        + "<div class='time'>"
+                        + "<i class='fa fa-clock-o'></i> " + dataArticle[i].dateResponse + "</div>"
+                        + "<div class='title'><a href='" + dataArticle[i].alias + "' class='article-title' target='_blank' title='" + dataArticle[i].title + "'>" + dataArticle[i].title + "</a></div>"
+                        + "<div class='continue'><a href='" + dataArticle[i].alias + "' class='article-title' target='_blank' title='" + dataArticle[i].title + "'>Đọc tiếp →</a></div>";
+                    container_article.append(item);
+                }
+            }
+        });
+    });
+</script>
+<script type="text/javascript">
+    var packagesSwiper;
+
+    addLoadEvent(function () {
+        if (jQuery(window).width() > 767) {
+            if (typeof mySwiper == 'undefined') {
+                packagesSwiper = new Swiper('.slide-reason .swiper-container', {
+                    speed: 500,
+                    loop: false,
+                    slidesPerView: 3,
+                    spaceBetween: 70,
+                    grabCursor: false,
+                    observer: true,
+                    observeParents: true,
+                    touchRatio: 0,
+                    pagination: {
+                        el: '.slide-reason .swiper-pagination',
+                        clickable: true,
+                    },
+                    breakpoints: {
+                        1199: {
+                            slidesPerView: 3,
+                            spaceBetween: 30,
+                            touchRatio: 0,
+                            loop: false,
+                        },
+                        991: {
+                            slidesPerView: 2,
+                            spaceBetween: 40,
+                            touchRatio: 1,
+                            loop: false,
+                        },
+                        767: {
+                            slidesPerView: 1,
+                            spaceBetween: 35,
+                            touchRatio: 1,
+                            loop: false,
+                        }
+                    }
+                });
+            }
+        }
+        else {
+            if (typeof packagesSwiper != 'undefined') {
+                packagesSwiper.destroy();
+                packagesSwiper = undefined;
+                jQuery('.slide-reason .swiper-wrapper').removeAttr('style');
+                jQuery('.slide-reason .swiper-slide').removeAttr('style');
+            }
+            $(".slide-reason .item").click(function () {
+                if ($(this).hasClass('active')) {
+                    $(this).removeClass('active');
+                } else {
+                    $(".slide-reason .item").removeClass('active');
+                    $(this).addClass('active');
+                }
+            });
+            var customer = new Swiper('.slide-customer .swiper-container', {
+                speed: 500,
+                loop: false,
+                slidesPerView: 3,
+                spaceBetween: 70,
+                grabCursor: false,
+                observer: true,
+                observeParents: true,
+                touchRatio: 1,
+                pagination: {
+                    el: '.slide-customer .swiper-pagination',
+                    clickable: true,
+                },
+                breakpoints: {
+                    767: {
+                        slidesPerView: 'auto',
+                        spaceBetween: 15,
+                        touchRatio: 1,
+                        centeredSlides: true,
+                        loop: false
+                    }
+                }
+            });
+
+        }
+        var news = new Swiper('.slide-new .swiper-container', {
+            speed: 500,
+            loop: false,
+            slidesPerView: 6,
+            spaceBetween: 0,
+            grabCursor: false,
+            observer: true,
+            observeParents: true,
+            touchRatio: 0,
+            pagination: {
+                el: '.slide-new .swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                1199: {
+                    slidesPerView: 'auto',
+                    spaceBetween: 0,
+                    touchRatio: 0,
+                    slidesPerView: 6,
+                    loop: false,
+                    slidesPerColumn: 1
+                },
+                991: {
+                    slidesPerView: 3,
+                    spaceBetween: 0,
+                    touchRatio: 0,
+                    loop: false,
+                    slidesPerColumn: 2
+                },
+                767: {
+                    slidesPerView: 'auto',
+                    spaceBetween: 30,
+                    touchRatio: 1,
+                    centeredSlides: true,
+                    loop: false
+                }
+            }
+        });
+        $(".scroll-down").click(function () {
+            var a = $(this).attr('data-href');
+            $('html, body').animate({
+                scrollTop: $(a).offset().top
+            }, 500);
+        });
+
+    }); 
+ </script>
+ 
+<script>
+    function openTab(evt, cityName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+      document.getElementById(cityName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+</script>

@@ -1,0 +1,477 @@
+<%- include('layout/header.ejs'); %>
+  <!-- Header End -->
+  <% if (data && data !==null && data !==undefined) { %>
+    <script type="text/javascript">
+      document.title = '<%= data.name%>';
+    </script>
+    <% } %>
+
+      <div id="maincontainer">
+        <section id="product" style="padding-top: 20px;">
+          <div class="container">
+
+            <!-- Breadcrumb (Lazada style) -->
+            <ul class="breadcrumb" style="background: none; padding: 0 0 15px 0; margin: 0; font-size: 13px;">
+              <li><a href="/" style="color: #2fabd4;">Trang chủ</a> <span class="divider">/</span></li>
+              <li><a href="/" style="color: #2fabd4;">Sản phẩm</a> <span class="divider">/</span></li>
+              <li class="active" style="color: #777;">
+                <%= data.name %>
+              </li>
+            </ul>
+
+            <!-- Main Product Card (Lazada style) -->
+            <div class="pdp-card">
+              <div class="pdp-grid">
+
+                <!-- Left Column: Gallery -->
+                <div class="pdp-gallery-col">
+                  <div class="pdp-main-img-wrap">
+                    <img id="pdp-main-image" src="upload/<%= data.photo %>" alt="<%= data.name %>">
+                  </div>
+
+                  <!-- Thumbnails list -->
+                  <ul class="thumbnails"
+                    style="display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; justify-content: center;">
+                    <li
+                      style="margin: 0; width: 70px; height: 70px; border: 2px solid var(--primary); border-radius: 4px; overflow: hidden; cursor: pointer; padding: 2px; background: #fff;">
+                      <img src="upload/<%= data.photo %>" alt="" style="width: 100%; height: 100%; object-fit: contain;"
+                        onclick="changeMainImage('upload/<%= data.photo %>')">
+                    </li>
+                    <!-- Decorative placeholder thumbnails for Lazada look -->
+                    <li class="thumb-placeholder"
+                      style="margin: 0; width: 70px; height: 70px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; cursor: pointer; padding: 2px; background: #fff; opacity: 0.6; transition: all 0.3s ease;">
+                      <img src="upload/<%= data.photo %>" alt=""
+                        style="width: 100%; height: 100%; object-fit: contain; filter: hue-rotate(45deg);">
+                    </li>
+                    <li class="thumb-placeholder"
+                      style="margin: 0; width: 70px; height: 70px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; cursor: pointer; padding: 2px; background: #fff; opacity: 0.6; transition: all 0.3s ease;">
+                      <img src="upload/<%= data.photo %>" alt=""
+                        style="width: 100%; height: 100%; object-fit: contain; filter: hue-rotate(90deg);">
+                    </li>
+                    <li class="thumb-placeholder"
+                      style="margin: 0; width: 70px; height: 70px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; cursor: pointer; padding: 2px; background: #fff; opacity: 0.6; transition: all 0.3s ease;">
+                      <img src="upload/<%= data.photo %>" alt=""
+                        style="width: 100%; height: 100%; object-fit: contain; filter: hue-rotate(180deg);">
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Right Column: Product Details & Purchase Controls -->
+                <div class="pdp-info-col">
+                  <span class="pdp-brand-text">
+                    Thương Hiệu: No Brand | 
+                    <% if (typeof category !== 'undefined' && category) { %>
+                      <a href="/danh-muc/<%= category.urlRewriteName %>.<%= category.id %>.html" style="color: #f57224; text-decoration: none; font-weight: 600;">Xem thêm sản phẩm cùng danh mục</a>
+                    <% } else { %>
+                      <a href="/danh-muc/san-pham.<%= data.categoryId %>.html" style="color: #f57224; text-decoration: none; font-weight: 600;">Xem thêm sản phẩm cùng danh mục</a>
+                    <% } %>
+                  </span>
+                  <h1 class="pdp-title">
+                    <%= data.name %>
+                  </h1>
+
+                  <!-- Ratings, reviews and questions -->
+                  <div class="pdp-meta-row">
+                    <div class="pdp-rating-stars" style="display: inline-flex; gap: 2px;">
+                      <% for (let i=1; i <=5; i++) { %>
+                        <span class="<%= i <= avgRating ? 'star-active' : 'star-inactive' %>"
+                          style="font-size: 16px;">★</span>
+                        <% } %>
+                          <span style="font-weight: 700; margin-left: 6px; color: #ff9800;">
+                            <%= avgRating %>
+                          </span>
+                    </div>
+                    <a href="#reviews-anchor" class="pdp-meta-link" style="margin-left: 10px;">
+                      <%= reviews ? reviews.length : 0 %> Đánh giá
+                    </a>
+                    <span style="color: #ddd; margin: 0 10px;">|</span>
+                    <a href="javascript:void(0)" class="pdp-meta-link">Hỏi đáp sản phẩm</a>
+                  </div>
+
+                  <div class="pdp-price-panel">
+                    <div class="pdp-price-current-row">
+                      <% if(data.sale> 0) { %>
+                        <h2 class="pdp-price-current">
+                          <%= parseInt(data.salePrice).toLocaleString('en-us') %>
+                        </h2>
+                        <span class="pdp-price-currency">đ</span>
+                        <% } else { %>
+                          <h2 class="pdp-price-current">
+                            <%= parseInt(data.price).toLocaleString('en-us') %>
+                          </h2>
+                          <span class="pdp-price-currency">đ</span>
+                          <% } %>
+                    </div>
+
+                    <% if(data.sale> 0) { %>
+                      <div class="pdp-price-original-row">
+                        <span class="pdp-price-original">
+                          <%= parseInt(data.price).toLocaleString('en-us') %> đ
+                        </span>
+                        <span class="pdp-discount-badge">-<%= data.sale %>%</span>
+                      </div>
+                      <% } %>
+                  </div>
+
+                  <!-- Shipping / Delivery Information block -->
+                  <div class="pdp-delivery-box">
+                    <div class="pdp-delivery-item">
+                      <i class="icon-map-marker pdp-delivery-icon"
+                        style="color: #f57224; font-size: 16px; margin-top: 2px;"></i>
+                      <div class="pdp-delivery-text">
+                        Giao hàng đến: <span>Phường Tân Phong, Quận 7, Hồ Chí Minh</span>
+                      </div>
+                    </div>
+                    <div class="pdp-delivery-item">
+                      <i class="icon-ok pdp-delivery-icon"
+                        style="color: #2e7d32; font-size: 16px; margin-top: 2px;"></i>
+                      <div class="pdp-delivery-text">
+                        Giao hàng tiêu chuẩn: <span>Miễn phí vận chuyển</span> (Nhận từ 2-3 ngày)
+                      </div>
+                    </div>
+                    <div class="pdp-delivery-item">
+                      <i class="icon-retweet pdp-delivery-icon"
+                        style="color: #1976d2; font-size: 16px; margin-top: 2px;"></i>
+                      <div class="pdp-delivery-text">
+                        <span>7 ngày trả hàng dễ dàng</span> (Đổi trả miễn phí nếu lỗi do NSX)
+                      </div>
+                    </div>
+                    <div class="pdp-delivery-item">
+                      <i class="icon-ok-sign pdp-delivery-icon"
+                        style="color: #ff9800; font-size: 16px; margin-top: 2px;"></i>
+                      <div class="pdp-delivery-text">
+                        Nhà phân phối chính hãng <span>100% Authentic</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Quantity selection layout -->
+                  <div class="pdp-quantity-row">
+                    <span class="pdp-quantity-label">Số lượng:</span>
+                    <div class="pdp-qty-selector">
+                      <button type="button" class="pdp-qty-btn" onclick="adjustQty(-1)">-</button>
+                      <input type="text" id="pdp-qty-input" class="pdp-qty-input" value="1" readonly>
+                      <button type="button" class="pdp-qty-btn" onclick="adjustQty(1)">+</button>
+                    </div>
+                  </div>
+
+                  <!-- Buying CTA Buttons -->
+                  <div class="pdp-actions-row">
+                    <a href="javascript:void(0)" class="pdp-btn pdp-btn-buy"
+                      onclick="handleAddToCart('<%= data.id %>', true)">Mua ngay</a>
+                    <a href="javascript:void(0)" class="pdp-btn pdp-btn-cart"
+                      onclick="handleAddToCart('<%= data.id %>', false)">Thêm vào giỏ hàng</a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Product description / details -->
+            <div class="row" style="margin-left: 0;">
+              <div class="span12"
+                style="width: 100%; margin-left: 0; background: #fff; border: 1px solid #ddd; border-radius: var(--border-radius); padding: 25px; box-shadow: var(--shadow-sm); box-sizing: border-box; margin-bottom: 30px;">
+                <h3
+                  style="border-bottom: 2px solid #f57224; padding-bottom: 10px; margin-bottom: 20px; font-weight: 700; color: #333;">
+                  Chi Tiết Sản Phẩm</h3>
+                <div style="font-size: 15px; line-height: 1.8; color: #555;">
+                  <%- data.description %>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Reviews Section (Lazada style) -->
+            <div id="reviews-anchor" class="row" style="margin-left: 0;">
+              <div class="span12"
+                style="width: 100%; margin-left: 0; background: #fff; border: 1px solid #ddd; border-radius: var(--border-radius); padding: 25px; box-shadow: var(--shadow-sm); box-sizing: border-box; margin-bottom: 30px;">
+                <h3
+                  style="border-bottom: 2px solid #f57224; padding-bottom: 10px; margin-bottom: 20px; font-weight: 700; color: #333;">
+                  Đánh Giá Từ Khách Hàng</h3>
+
+                <div class="row-fluid"
+                  style="margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 25px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap;">
+                  <div style="text-align: center; padding: 10px 30px; border-right: 1px solid #eee;">
+                    <h1 style="font-size: 48px; font-weight: 700; color: #333; margin: 0;">
+                      <%= avgRating %>
+                    </h1>
+                    <p style="color: #ff9800; font-size: 18px; margin: 5px 0;">
+                      <% for (let i=1; i <=5; i++) { %>
+                        <span class="<%= i <= avgRating ? 'star-active' : 'star-inactive' %>"
+                          style="font-size: 20px;">★</span>
+                        <% } %>
+                    </p>
+                    <span style="color: #777; font-size: 13px;">
+                      <%= reviews ? reviews.length : 0 %> nhận xét
+                    </span>
+                  </div>
+
+                  <div style="flex: 1; min-width: 250px;">
+                    <% let starCounts={5: 0, 4: 0, 3: 0, 2: 0, 1: 0}; if (reviews && reviews.length> 0) {
+                      reviews.forEach(r => {
+                      if (starCounts[r.rating] !== undefined) starCounts[r.rating]++;
+                      });
+                      }
+                      %>
+                      <% [5, 4, 3, 2, 1].forEach(function(stars) { let percent=reviews && reviews.length> 0 ?
+                        ((starCounts[stars] / reviews.length) * 100).toFixed(0) : 0;
+                        %>
+                        <div
+                          style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px; font-size: 13px; color: #555;">
+                          <span style="width: 50px; text-align: right;">
+                            <%= stars %> sao
+                          </span>
+                          <div
+                            style="flex: 1; height: 10px; background-color: #f1f1f1; border-radius: 5px; overflow: hidden;">
+                            <div
+                              style="width: <%= percent %>%; height: 100%; background-color: #ff9800; border-radius: 5px;">
+                            </div>
+                          </div>
+                          <span style="width: 40px; text-align: left;">
+                            <%= percent %>%
+                          </span>
+                        </div>
+                        <% }); %>
+                  </div>
+                </div>
+
+                <!-- Review Form (Only for logged-in users who purchased the product) -->
+                <% if (user) { %>
+                  <% if (hasPurchased) { %>
+                    <div class="review-form-box"
+                      style="background: #fdf6f2; border: 1px dashed #ff9800; border-radius: 6px; padding: 20px; margin-bottom: 30px;">
+                      <h4 style="margin-top: 0; color: #e64a19; font-family: 'Crete Round', serif;">Viết đánh giá sản
+                        phẩm của bạn</h4>
+                      <form action="/san-pham/<%= data.id %>/review" method="post" enctype="multipart/form-data"
+                        style="margin: 0;">
+
+                        <div class="control-group" style="margin-bottom: 15px;">
+                          <label style="font-weight: 600; display: block; margin-bottom: 5px;">Chọn đánh giá của bạn
+                            (Sao):</label>
+                          <div class="star-rating-selector"
+                            style="display: flex; gap: 8px; font-size: 28px; cursor: pointer; color: #ff9800; user-select: none;">
+                            <span class="star-select" data-rating="1" onclick="setRating(1)">★</span>
+                            <span class="star-select" data-rating="2" onclick="setRating(2)">★</span>
+                            <span class="star-select" data-rating="3" onclick="setRating(3)">★</span>
+                            <span class="star-select" data-rating="4" onclick="setRating(4)">★</span>
+                            <span class="star-select" data-rating="5" onclick="setRating(5)">★</span>
+                          </div>
+                          <input type="hidden" name="rating" id="review-rating-value" value="5" required />
+                        </div>
+
+                        <div class="control-group" style="margin-bottom: 15px;">
+                          <label for="review-comment" style="font-weight: 600; display: block; margin-bottom: 5px;">Nội
+                            dung bình luận:</label>
+                          <textarea id="review-comment" name="comment" rows="4"
+                            style="width: 100%; box-sizing: border-box; resize: vertical; border-radius: 4px; padding: 10px; border: 1px solid #ddd;"
+                            placeholder="Nhập cảm nhận của bạn về sản phẩm (chất lượng, đóng gói, thời gian giao hàng...)..."
+                            required></textarea>
+                        </div>
+
+                        <div class="control-group" style="margin-bottom: 15px;">
+                          <label style="font-weight: 600; display: block; margin-bottom: 5px;">Đăng tải hình ảnh thực tế
+                            (tối đa 3 ảnh):</label>
+                          <input type="file" name="images" multiple accept="image/*"
+                            style="border: 1px solid #ddd; background: #fff; padding: 6px; border-radius: 4px; width: 100%; box-sizing: border-box;" />
+                        </div>
+
+                        <div style="text-align: right;">
+                          <button type="submit" class="btn btn-orange" style="padding: 10px 25px;">Gửi đánh giá</button>
+                        </div>
+                      </form>
+                    </div>
+                    <% } else { %>
+                      <div
+                        style="background: #f9f9f9; border: 1px solid #eee; border-radius: 6px; padding: 15px; margin-bottom: 30px; text-align: center; color: #666; font-size: 14px;">
+                        <i class="icon-info-sign" style="color: #ff9800; font-size: 16px; margin-right: 5px;"></i>
+                        Bạn chỉ có thể đánh giá sản phẩm sau khi đã mua hàng thành công.
+                      </div>
+                      <% } %>
+                        <% } else { %>
+                          <div
+                            style="background: #f9f9f9; border: 1px solid #eee; border-radius: 6px; padding: 15px; margin-bottom: 30px; text-align: center; color: #666; font-size: 14px;">
+                            Vui lòng <a href="/dang-nhap.html" style="color: var(--primary); font-weight: 600;">Đăng
+                              nhập</a> để gửi đánh giá và nhận xét sản phẩm.
+                          </div>
+                          <% } %>
+
+                            <!-- Reviews List -->
+                            <% if (reviews && reviews.length> 0) { %>
+                              <div class="reviews-list-container"
+                                style="display: flex; flex-direction: column; gap: 20px;">
+                                <% reviews.forEach(function(review) { %>
+                                  <div class="review-item-card"
+                                    style="border-bottom: 1px solid #f1f1f1; padding-bottom: 20px;">
+                                    <div
+                                      style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 10px;">
+                                      <% if (review.photo) { %>
+                                        <img src="upload/<%= review.photo %>" alt="<%= review.fullname %>"
+                                          style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary);" />
+                                        <% } else { %>
+                                          <img src="img/avtar.jpg" alt="<%= review.fullname %>"
+                                            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--primary);" />
+                                          <% } %>
+                                            <div>
+                                              <span
+                                                style="font-weight: 600; color: #333; display: block; font-size: 14px;">
+                                                <%= review.fullname %>
+                                              </span>
+                                              <div
+                                                style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                                                <span style="color: #ff9800; font-size: 12px; display: inline-flex;">
+                                                  <% for (let i=1; i <=5; i++) { %>
+                                                    <span
+                                                      class="<%= i <= review.rating ? 'star-active' : 'star-inactive' %>"
+                                                      style="font-size: 14px;">★</span>
+                                                    <% } %>
+                                                </span>
+                                                <span style="color: #999; font-size: 11px;">|</span>
+                                                <span style="color: #999; font-size: 12px;">
+                                                  <%= moment(review.createdAt).format('DD/MM/YYYY HH:mm') %>
+                                                </span>
+                                              </div>
+                                            </div>
+                                    </div>
+
+                                    <p
+                                      style="font-size: 14px; color: #444; line-height: 1.6; margin: 10px 0 15px 55px; word-wrap: break-word;">
+                                      <%= review.comment %>
+                                    </p>
+
+                                    <% if (review.images && review.images.length> 0) { %>
+                                      <div class="review-images-gallery"
+                                        style="display: flex; gap: 10px; margin-left: 55px; flex-wrap: wrap;">
+                                        <% review.images.forEach(function(img) { %>
+                                          <a href="upload/<%= img %>" target="_blank"
+                                            style="display: block; width: 80px; height: 80px; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; padding: 2px; background: #fff; box-shadow: var(--shadow-sm); cursor: zoom-in; transition: transform 0.3s ease;">
+                                            <img src="upload/<%= img %>" alt="Review Photo"
+                                              style="width: 100%; height: 100%; object-fit: cover;" />
+                                          </a>
+                                          <% }); %>
+                                      </div>
+                                      <% } %>
+                                  </div>
+                                  <% }); %>
+                              </div>
+                              <% } else { %>
+                                <div
+                                  style="text-align: center; padding: 30px; color: var(--text-muted); font-size: 14px;">
+                                  Sản phẩm này chưa có đánh giá nào. Hãy là người đầu tiên nhận xét!
+                                </div>
+                                <% } %>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Related Products -->
+        <% if (products !==null && products.length> 0) { %>
+          <section id="related" class="row" style="margin-left: 0; margin-top: 20px;">
+            <div class="container">
+              <h2 class="heading1" style="font-weight: 700; margin-bottom: 25px;"><span class="maintext"
+                  style="border-bottom: 3px solid #f57224; padding-bottom: 8px;">Sản Phẩm Khác</span></h2>
+              <ul class="thumbnails"
+                style="display: flex; flex-wrap: wrap; gap: 20px; list-style: none; padding: 0; margin: 0;">
+                <% products.forEach(function(pro){ %>
+                  <li
+                    style="width: calc(25% - 15px); margin: 0; box-sizing: border-box; background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: all 0.3s ease;"
+                    class="pdp-related-item">
+                    <div class="thumbnail"
+                      style="border: none; box-shadow: none; padding: 0; margin: 0; position: relative;">
+                      <% if(pro.sale> 0) { %>
+                        <span class="tooltip-test"
+                          style="background-color: #ff3b30; color: white; font-size: 12px; font-weight: bold; z-index: 10; position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 4px;">-
+                          <%= pro.sale %>%</span>
+                        <% } %>
+                          <a href="/san-pham/<%= pro.urlRewriteName%>.<%= pro.id%>.<%= pro.categoryId%>.html"
+                            style="display: block; width: 100%; height: 200px; background: #fdfdfd; display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box;">
+                            <img alt="<%= pro.name %>" src="upload/<%= pro.photo %>"
+                              style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                          </a>
+
+                          <div class="pricetag" style="padding: 15px;">
+                            <a class="prdocutname"
+                              href="/san-pham/<%= pro.urlRewriteName%>.<%= pro.id%>.<%= pro.categoryId%>.html"
+                              style="display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                              <%= pro.name %>
+                            </a>
+                            <div class="price" style="display: flex; align-items: baseline; gap: 8px;">
+                              <% if(pro.sale> 0) { %>
+                                <div class="pricenew" style="font-size: 16px; font-weight: 700; color: #f57224;">
+                                  <%= parseInt(pro.salePrice).toLocaleString('en-us') %>đ
+                                </div>
+                                <div class="priceold"
+                                  style="text-decoration: line-through; font-size: 12px; color: #999;">
+                                  <%= parseInt(pro.price).toLocaleString('en-us') %>đ
+                                </div>
+                                <% } else { %>
+                                  <div class="pricenew" style="font-size: 16px; font-weight: 700; color: #f57224;">
+                                    <%= parseInt(pro.price).toLocaleString('en-us') %>đ
+                                  </div>
+                                  <% } %>
+                            </div>
+                          </div>
+                    </div>
+                  </li>
+                  <% }) %>
+              </ul>
+            </div>
+          </section>
+          <% } %>
+
+      </div>
+
+      <!-- Client-side Lazada Interactive Scripts -->
+      <script type="text/javascript">
+        function adjustQty(amount) {
+          var input = document.getElementById('pdp-qty-input');
+          var val = parseInt(input.value) || 1;
+          val += amount;
+          if (val < 1) val = 1;
+          input.value = val;
+        }
+
+        function changeMainImage(imgUrl) {
+          document.getElementById('pdp-main-image').src = imgUrl;
+        }
+
+        function setRating(rating) {
+          document.getElementById('review-rating-value').value = rating;
+          var stars = document.querySelectorAll('.star-rating-selector .star-select');
+          stars.forEach(function (star) {
+            var starRating = parseInt(star.getAttribute('data-rating')) || 0;
+            if (starRating <= rating) {
+              star.style.color = '#ff9800';
+            } else {
+              star.style.color = '#ddd';
+            }
+          });
+        }
+
+        function handleAddToCart(productId, redirectToCart) {
+          var qty = parseInt(document.getElementById('pdp-qty-input').value) || 1;
+
+          // Step 1: Call add cart
+          $.get('/cart/add/' + productId, function () {
+            // Step 2: Call update quantity
+            $.post('/cart/update', { id: productId, quantity: qty }, function (response) {
+              if (response && response.isSucceed) {
+                if (redirectToCart) {
+                  window.location.href = '/gio-hang.html';
+                } else {
+                  // Smooth modern notification or simple alert
+                  alert('Đã thêm ' + qty + ' sản phẩm vào giỏ hàng thành công!');
+                }
+              } else {
+                alert('Cập nhật giỏ hàng thất bại.');
+              }
+            });
+          }).fail(function () {
+            window.location.href = '/cart/add/' + productId;
+          });
+        }
+      </script>
+
+      <!-- Footer -->
+      <%- include('layout/footer.ejs'); %>
